@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cafe-caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Widget</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- drag bar: no app name here (title bar only); gear + lock only -->
+  <div id="dragbar" title="">
+    <span id="lockMark" class="hidden" title="Locked">&#128274;</span>
+    <span class="spacer"></span>
+    <button id="gearBtn" title="Settings">&#9881;</button>
+  </div>
+
+  <main id="widgets">
+    <section id="w-clock" class="card">
+      <div id="clockTime">--:--:--</div>
+      <div id="clockDate">-</div>
+    </section>
+
+    <section id="w-system" class="card">
+      <div class="row"><span data-i18n="cpu">CPU</span><div class="bar"><i id="barCpu"></i></div><b id="valCpu">-</b></div>
+      <div class="row"><span data-i18n="mem">Memory</span><div class="bar"><i id="barMem"></i></div><b id="valMem">-</b></div>
+      <div class="row"><span data-i18n="disk">Disk</span><div class="bar"><i id="barDisk"></i></div><b id="valDisk">-</b></div>
+      <div class="row net"><span data-i18n="net">Network</span><b id="valNet">&#8595; - &nbsp;&#8593; -</b></div>
+    </section>
+
+    <section id="w-calendar" class="card">
+      <div class="cal-head">
+        <button id="calPrev" title="Previous month">&#8249;</button>
+        <b id="calTitle">-</b>
+        <button id="calNext" title="Next month">&#8250;</button>
+      </div>
+      <div id="calGrid"></div>
+    </section>
+
+    <section id="w-memo" class="card">
+      <textarea id="memo" rows="4" spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <section id="settings" class="hidden">
+    <h2 data-i18n="settings">Settings</h2>
+
+    <fieldset>
+      <legend data-i18n="widgets">Widgets</legend>
+      <label><input type="checkbox" id="sShowClock"> <span data-i18n="wClock">Clock / date</span></label>
+      <label><input type="checkbox" id="sShowSystem"> <span data-i18n="wSystem">CPU / memory / disk / network</span></label>
+      <label><input type="checkbox" id="sShowCalendar"> <span data-i18n="wCalendar">Calendar</span></label>
+      <label><input type="checkbox" id="sShowMemo"> <span data-i18n="wMemo">Memo</span></label>
+    </fieldset>
+
+    <label class="field"><span data-i18n="opacity">Opacity</span>
+      <input type="range" id="sOpacity" min="25" max="100" step="1"><b id="opacityVal"></b></label>
+    <label class="field"><span data-i18n="size">Size</span>
+      <input type="range" id="sScale" min="75" max="150" step="5"><b id="scaleVal"></b></label>
+
+    <label><input type="checkbox" id="sAlwaysTop"> <span data-i18n="alwaysTop">Always on top</span></label>
+    <label><input type="checkbox" id="sClickThrough"> <span data-i18n="clickThrough">Click-through</span></label>
+    <p class="hint" data-i18n="clickThroughHint">Clicks pass through the widget. To turn it off: tray icon (left-click = settings, right-click menu = toggle click-through). Opening settings always turns click-through off while the panel is open.</p>
+    <label><input type="checkbox" id="sLocked"> <span data-i18n="locked">Lock position (no dragging)</span></label>
+    <label><input type="checkbox" id="sAutostart"> <span data-i18n="autostart">Start on login</span></label>
+    <p class="hint" data-i18n="autostartHint">Off by default. Registered only when you turn this on and save.</p>
+
+    <label class="field"><span data-i18n="theme">Theme</span>
+      <select id="sTheme">
+        <option value="black">Black</option>
+        <option value="dark-green">Dark Green</option>
+        <option value="navy">Navy</option>
+        <option value="dark-gray">Dark Gray</option>
+        <option value="cafe-caramel">Cafe Caramel</option>
+        <option value="light-gray">Light Gray</option>
+        <option value="slate-blue">Slate Blue</option>
+        <option value="beige-pink">Beige Pink</option>
+        <option value="lavender">Lavender</option>
+        <option value="clean-white">Clean White</option>
+      </select></label>
+    <label class="field"><span data-i18n="language">Language</span>
+      <select id="sLanguage">
+        <option value="en">English</option>
+        <option value="ko">&#54620;&#44397;&#50612;</option>
+      </select></label>
+
+    <div class="btnrow">
+      <button id="saveBtn" class="primary" data-i18n="save">Save</button>
+      <button id="closeSettingsBtn" data-i18n="close">Close</button>
+      <button id="resetPosBtn" data-i18n="resetPos">Reset position</button>
+      <button id="quitBtn" data-i18n="quit">Quit</button>
+    </div>
+    <div id="status" class="hidden"></div>
+  </section>
+
+  <footer>omawidget-v2 &middot; v0.2.0</footer>
+  <div id="toast" class="hidden"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

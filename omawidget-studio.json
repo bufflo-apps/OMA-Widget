@@ -1,0 +1,42 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Desktop widget panel core: clock/date, CPU/memory/disk/network, calendar, memo. Drag to move with position saved, opacity/size, always-on-top, lock, click-through (releasable from tray). Autostart off by default, button-only actions, progress/status/completion notices. Pastel caramel default, 10 themes, English default/Korean saved, name in title bar only, footer omawidget-v2 · v0.2.0. Xubuntu 24.04 KDE X11 first.",
+      "features": [
+        "Clock/date, CPU/memory/disk/network, calendar, memo widgets",
+        "Drag to move, position saved",
+        "Opacity and size settings",
+        "Always-on-top and lock",
+        "Click-through, releasable from tray",
+        "Autostart off by default",
+        "10 themes, Cafe Caramel default, English default / Korean saved"
+      ],
+      "github": "",
+      "id": "omawidget",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v2",
+      "links": [],
+      "memo": "2순위 바탕화면 위젯 핵심만. 자동시작 기본 꺼짐. studio json 형식을 다른 앱과 같은 apps 형식으로 맞춤(코드 변경 없음, v1 유지). Tauri 전체 빌드·PC 실행·클릭 통과 해제는 미확인.",
+      "name": "OMA-Widget",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: clock/date, CPU/memory/disk/network, calendar, memo, drag/position, opacity/size, always-on-top, lock, click-through. Autostart off by default.",
+          "status": "최신",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Widget (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omawidget"
+    }
+  ]
+}
