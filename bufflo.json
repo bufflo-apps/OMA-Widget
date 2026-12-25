@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v2",
  "display_version": "0.2.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Desktop widget panel core: clock/date, CPU/memory/disk/network, calendar, memo. Drag to move with position saved, opacity/size, always-on-top, lock, click-through (releasable from tray). Autostart off by default, button-only actions, progress/status/completion notices. Pastel caramel default, 10 themes, English default/Korean saved, name in title bar only, footer omawidget-v2 · v0.2.0. Xubuntu 24.04 KDE X11 first.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Widget",
