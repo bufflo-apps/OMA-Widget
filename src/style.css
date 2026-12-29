@@ -1,0 +1,125 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body {
+  font-family: "Noto Sans", "Noto Sans CJK KR", system-ui, sans-serif;
+  color: var(--text); font-size: 14px; user-select: none; overflow: hidden;
+}
+.hidden { display: none !important; }
+#app {
+  height: 100vh; display: flex; flex-direction: column; gap: 8px;
+  padding: 8px 10px 6px; border-radius: 16px;
+  background: rgba(var(--bg), var(--alpha, 0.92));
+  border: 1px solid var(--border);
+}
+#dragbar {
+  display: flex; align-items: center; height: 22px; cursor: grab; flex: none;
+}
+#dragbar.locked { cursor: default; }
+#dragbar .spacer { flex: 1; }
+#lockMark { font-size: 12px; opacity: .75; }
+button {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 9px;
+  padding: 4px 10px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+#gearBtn { border: none; background: transparent; font-size: 16px; padding: 0 4px; opacity: .8; }
+#gearBtn:hover { opacity: 1; }
+main { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 13px; padding: 10px 12px;
+}
+#clockTime { font-size: 40px; font-weight: 700; letter-spacing: 1px; text-align: center; line-height: 1.1; }
+#clockDate { text-align: center; color: var(--muted); margin-top: 2px; }
+.row { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.row span { width: 62px; color: var(--muted); flex: none; }
+.row b { width: 52px; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.row.net b { width: auto; flex: 1; }
+.bar { flex: 1; height: 8px; border-radius: 5px; background: var(--accent-soft); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 5px; transition: width .4s; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cal-head button { border: none; background: transparent; font-size: 18px; padding: 0 8px; }
+#calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+#calGrid .dow { color: var(--muted); font-size: 11px; padding: 2px 0; }
+#calGrid .day { padding: 3px 0; border-radius: 8px; font-variant-numeric: tabular-nums; }
+#calGrid .day.today { background: var(--accent); color: #fff; font-weight: 700; }
+#calGrid .day.sun { color: #d66; }
+#calGrid .day.today.sun { color: #fff; }
+#memo {
+  width: 100%; resize: none; font: inherit; color: var(--text);
+  background: transparent; border: none; outline: none; user-select: text;
+}
+#settings { overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 2px; }
+#settings h2 { font-size: 16px; }
+#settings fieldset {
+  border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+#settings legend { color: var(--muted); padding: 0 4px; font-size: 12px; }
+#settings label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+#settings label.field span { width: 86px; flex: none; color: var(--muted); }
+#settings label.field input[type=range] { flex: 1; accent-color: var(--accent); }
+#settings select {
+  flex: 1; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 9px; padding: 4px 8px;
+}
+.hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 6px; }
+#status { border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+#status.working { background: var(--accent-soft); }
+#status.done { background: #d9efdc; color: #245c2e; }
+#status.error { background: #f8dcdc; color: #7c2626; }
+footer { text-align: right; color: var(--muted); font-size: 11px; flex: none; }
+#toast {
+  position: fixed; left: 10px; right: 10px; bottom: 26px; z-index: 9;
+  background: var(--surface); border: 1px solid var(--accent); color: var(--text);
+  border-radius: 11px; padding: 9px 11px; font-size: 13px; line-height: 1.45;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+}
+
+/* ---- v3: weather / graph / battery / todo / multiple memos / order ---- */
+main { overflow-y: auto; flex: 1; min-height: 0; padding-right: 2px; }
+main::-webkit-scrollbar, #settings::-webkit-scrollbar { width: 6px; }
+main::-webkit-scrollbar-thumb, #settings::-webkit-scrollbar-thumb {
+  background: var(--border); border-radius: 3px;
+}
+.spacer { flex: 1; }
+.whead { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+button.mini { padding: 1px 8px; font-size: 13px; border-radius: 7px; }
+button.mini:disabled { opacity: .35; cursor: default; }
+.sub { color: var(--muted); font-size: 12px; }
+.weather-main { display: flex; align-items: baseline; gap: 10px; }
+#weatherTemp { font-size: 34px; font-weight: 700; line-height: 1.1; }
+#weatherText { color: var(--muted); }
+#weatherSub { margin-top: 2px; }
+#graph { width: 100%; height: 52px; display: block; margin-top: 6px; }
+.graph-legend { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.graph-legend .lg {
+  display: inline-block; width: 12px; height: 3px; border-radius: 2px;
+  vertical-align: middle; margin-right: 4px;
+}
+.graph-legend .lg.cpu { background: var(--accent); }
+.graph-legend .lg.mem { background: var(--muted); }
+#batterySub { margin-top: 2px; }
+#todoList { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+#todoList li { display: flex; align-items: center; gap: 7px; }
+#todoList li span { flex: 1; user-select: text; word-break: break-word; }
+#todoList li span.done { color: var(--muted); text-decoration: line-through; }
+.addrow { display: flex; gap: 6px; margin-top: 8px; }
+.addrow input, #memoTitle, #sWeatherCity {
+  flex: 1; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+  user-select: text; min-width: 0;
+}
+#memoTabs { display: flex; gap: 4px; flex-wrap: wrap; min-width: 0; }
+#memoTabs .tab {
+  padding: 2px 9px; font-size: 12px; border-radius: 8px;
+  max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#memoTabs .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+#memoTitle { width: 100%; margin-bottom: 6px; font-weight: 600; }
+#orderList { display: flex; flex-direction: column; gap: 5px; }
+.order-row { display: flex; align-items: center; gap: 7px; }
+.order-row span { flex: 1; }

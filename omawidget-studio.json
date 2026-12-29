@@ -1,0 +1,50 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Desktop widget panel: clock/date, weather (Open-Meteo, 30-min cache), CPU/memory/disk(statvfs)/network with 60s graph, battery, calendar, to-do, multiple memos. Widget on/off + order in settings. Disk/battery cached 30s, settings cached in memory. Drag to move with position saved, opacity/size, always-on-top, lock, click-through (releasable from tray). Autostart off by default, button-only actions, progress/status/completion notices. Pastel caramel default, 10 themes, English default/Korean saved, name in title bar only, footer omawidget-v3 · v0.3.0. Strict CSP (only Open-Meteo hosts allowed). Xubuntu 24.04 KDE X11 first.",
+      "features": [
+        "Clock/date, weather, CPU/memory/disk/network + graph, battery, calendar, to-do, multiple memos",
+        "Widget on/off and order (up/down) in settings",
+        "Disk via statvfs syscall (no df subprocess), disk/battery cached 30s, weather cached 30min",
+        "Drag to move, position saved",
+        "Opacity and size settings",
+        "Always-on-top and lock",
+        "Click-through, releasable from tray",
+        "Autostart off by default",
+        "Strict CSP",
+        "10 themes, Cafe Caramel default, English default / Korean saved"
+      ],
+      "github": "",
+      "id": "omawidget",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "v3: 공통규칙 전부 + statvfs(df 제거)·캐시(디스크/배터리 30초, 날씨 30분, 설정 메모리)·위젯 순서·날씨/배터리·60초 그래프·할일·달력(오늘 버튼)·메모 여러 개(옛 메모 자동 이전)·CSP 적용. v2 이하 빌드 금지. 코어 테스트·프런트 문법·실제 화면(목 데이터 렌더) 확인, Tauri 전체 빌드·PC 실행은 미확인.",
+      "name": "OMA-Widget",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: clock/date, CPU/memory/disk/network, calendar, memo, drag/position, opacity/size, always-on-top, lock, click-through. Autostart off by default.",
+          "status": "최신",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Widget (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-28",
+          "note": "Weather + battery widgets, CPU/memory graph, to-do list, multiple memos (v2 memo migrated), widget order setting, disk via statvfs with 30s cache, weather 30min cache, settings in-memory cache, strict CSP. Do not build v2 or below."
+        }
+      ],
+      "zip_prefix": "omawidget"
+    }
+  ]
+}
